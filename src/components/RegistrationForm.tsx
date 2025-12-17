@@ -76,7 +76,6 @@ const RegistrationForm = () => {
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
-    // Clear error when user starts typing
     if (errors[name as keyof FormErrors]) {
       setErrors((prev) => ({ ...prev, [name]: undefined }));
     }
@@ -135,12 +134,53 @@ const RegistrationForm = () => {
             </h3>
             
             <div className="grid gap-4">
-              <DataRow icon={<User className="w-5 h-5" />} label="Full Name" value={formData.fullName} />
-              <DataRow icon={<Mail className="w-5 h-5" />} label="Email" value={formData.email} />
-              <DataRow icon={<Phone className="w-5 h-5" />} label="Phone" value={formData.phone} />
-              <DataRow icon={<Calendar className="w-5 h-5" />} label="Date of Birth" value={formatDate(formData.dateOfBirth)} />
-              <DataRow icon={<MapPin className="w-5 h-5" />} label="Address" value={formData.address} />
-              <DataRow icon={<Briefcase className="w-5 h-5" />} label="Occupation" value={formData.occupation} />
+              <div className="flex items-start gap-4 p-4 rounded-lg bg-muted/30 border border-primary/10 hover:border-primary/30 transition-colors duration-300">
+                <span className="text-primary mt-0.5"><User className="w-5 h-5" /></span>
+                <div className="flex-1 min-w-0">
+                  <p className="text-xs uppercase tracking-wider text-muted-foreground mb-1">Full Name</p>
+                  <p className="text-foreground font-medium break-words">{formData.fullName}</p>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-4 p-4 rounded-lg bg-muted/30 border border-primary/10 hover:border-primary/30 transition-colors duration-300">
+                <span className="text-primary mt-0.5"><Mail className="w-5 h-5" /></span>
+                <div className="flex-1 min-w-0">
+                  <p className="text-xs uppercase tracking-wider text-muted-foreground mb-1">Email</p>
+                  <p className="text-foreground font-medium break-words">{formData.email}</p>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-4 p-4 rounded-lg bg-muted/30 border border-primary/10 hover:border-primary/30 transition-colors duration-300">
+                <span className="text-primary mt-0.5"><Phone className="w-5 h-5" /></span>
+                <div className="flex-1 min-w-0">
+                  <p className="text-xs uppercase tracking-wider text-muted-foreground mb-1">Phone</p>
+                  <p className="text-foreground font-medium break-words">{formData.phone}</p>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-4 p-4 rounded-lg bg-muted/30 border border-primary/10 hover:border-primary/30 transition-colors duration-300">
+                <span className="text-primary mt-0.5"><Calendar className="w-5 h-5" /></span>
+                <div className="flex-1 min-w-0">
+                  <p className="text-xs uppercase tracking-wider text-muted-foreground mb-1">Date of Birth</p>
+                  <p className="text-foreground font-medium break-words">{formatDate(formData.dateOfBirth)}</p>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-4 p-4 rounded-lg bg-muted/30 border border-primary/10 hover:border-primary/30 transition-colors duration-300">
+                <span className="text-primary mt-0.5"><MapPin className="w-5 h-5" /></span>
+                <div className="flex-1 min-w-0">
+                  <p className="text-xs uppercase tracking-wider text-muted-foreground mb-1">Address</p>
+                  <p className="text-foreground font-medium break-words">{formData.address}</p>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-4 p-4 rounded-lg bg-muted/30 border border-primary/10 hover:border-primary/30 transition-colors duration-300">
+                <span className="text-primary mt-0.5"><Briefcase className="w-5 h-5" /></span>
+                <div className="flex-1 min-w-0">
+                  <p className="text-xs uppercase tracking-wider text-muted-foreground mb-1">Occupation</p>
+                  <p className="text-foreground font-medium break-words">{formData.occupation}</p>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -156,7 +196,7 @@ const RegistrationForm = () => {
 
   return (
     <div className={`w-full max-w-2xl mx-auto transition-all duration-500 ${isAnimating ? 'opacity-0 scale-95' : 'opacity-100 scale-100'}`}>
-      <div className="glass-card p-8 md:p-12 gradient-border">
+      <div className="glass-card p-8 md:p-12 gradient-border relative z-10">
         <div className="text-center mb-10">
           <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground neon-text mb-2">
             Application Form
@@ -165,71 +205,124 @@ const RegistrationForm = () => {
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-6">
-          <FormField
-            icon={<User className="w-5 h-5" />}
-            label="Full Name"
-            name="fullName"
-            type="text"
-            placeholder="Enter your full name"
-            value={formData.fullName}
-            onChange={handleInputChange}
-            error={errors.fullName}
-          />
+          {/* Full Name */}
+          <div className="space-y-2">
+            <Label htmlFor="fullName" className="flex items-center gap-2 text-foreground font-medium">
+              <User className="w-5 h-5 text-primary" />
+              Full Name
+            </Label>
+            <Input
+              id="fullName"
+              name="fullName"
+              type="text"
+              placeholder="Enter your full name"
+              value={formData.fullName}
+              onChange={handleInputChange}
+              className={errors.fullName ? "border-destructive focus:border-destructive" : ""}
+            />
+            {errors.fullName && (
+              <p className="text-destructive text-sm animate-fade-in">{errors.fullName}</p>
+            )}
+          </div>
 
-          <FormField
-            icon={<Mail className="w-5 h-5" />}
-            label="Email Address"
-            name="email"
-            type="email"
-            placeholder="Enter your email"
-            value={formData.email}
-            onChange={handleInputChange}
-            error={errors.email}
-          />
+          {/* Email */}
+          <div className="space-y-2">
+            <Label htmlFor="email" className="flex items-center gap-2 text-foreground font-medium">
+              <Mail className="w-5 h-5 text-primary" />
+              Email Address
+            </Label>
+            <Input
+              id="email"
+              name="email"
+              type="email"
+              placeholder="Enter your email"
+              value={formData.email}
+              onChange={handleInputChange}
+              className={errors.email ? "border-destructive focus:border-destructive" : ""}
+            />
+            {errors.email && (
+              <p className="text-destructive text-sm animate-fade-in">{errors.email}</p>
+            )}
+          </div>
 
-          <FormField
-            icon={<Phone className="w-5 h-5" />}
-            label="Phone Number"
-            name="phone"
-            type="tel"
-            placeholder="Enter your phone number"
-            value={formData.phone}
-            onChange={handleInputChange}
-            error={errors.phone}
-          />
+          {/* Phone */}
+          <div className="space-y-2">
+            <Label htmlFor="phone" className="flex items-center gap-2 text-foreground font-medium">
+              <Phone className="w-5 h-5 text-primary" />
+              Phone Number
+            </Label>
+            <Input
+              id="phone"
+              name="phone"
+              type="tel"
+              placeholder="Enter your phone number"
+              value={formData.phone}
+              onChange={handleInputChange}
+              className={errors.phone ? "border-destructive focus:border-destructive" : ""}
+            />
+            {errors.phone && (
+              <p className="text-destructive text-sm animate-fade-in">{errors.phone}</p>
+            )}
+          </div>
 
-          <FormField
-            icon={<Calendar className="w-5 h-5" />}
-            label="Date of Birth"
-            name="dateOfBirth"
-            type="date"
-            placeholder=""
-            value={formData.dateOfBirth}
-            onChange={handleInputChange}
-            error={errors.dateOfBirth}
-          />
+          {/* Date of Birth */}
+          <div className="space-y-2">
+            <Label htmlFor="dateOfBirth" className="flex items-center gap-2 text-foreground font-medium">
+              <Calendar className="w-5 h-5 text-primary" />
+              Date of Birth
+            </Label>
+            <Input
+              id="dateOfBirth"
+              name="dateOfBirth"
+              type="date"
+              value={formData.dateOfBirth}
+              onChange={handleInputChange}
+              className={errors.dateOfBirth ? "border-destructive focus:border-destructive" : ""}
+            />
+            {errors.dateOfBirth && (
+              <p className="text-destructive text-sm animate-fade-in">{errors.dateOfBirth}</p>
+            )}
+          </div>
 
-          <FormField
-            icon={<MapPin className="w-5 h-5" />}
-            label="Address"
-            name="address"
-            type="text"
-            placeholder="Enter your address"
-            value={formData.address}
-            onChange={handleInputChange}
-            error={errors.address}
-          />
+          {/* Address */}
+          <div className="space-y-2">
+            <Label htmlFor="address" className="flex items-center gap-2 text-foreground font-medium">
+              <MapPin className="w-5 h-5 text-primary" />
+              Address
+            </Label>
+            <Input
+              id="address"
+              name="address"
+              type="text"
+              placeholder="Enter your address"
+              value={formData.address}
+              onChange={handleInputChange}
+              className={errors.address ? "border-destructive focus:border-destructive" : ""}
+            />
+            {errors.address && (
+              <p className="text-destructive text-sm animate-fade-in">{errors.address}</p>
+            )}
+          </div>
 
-          <FormField
-            icon={<Briefcase className="w-5 h-5" />}
-            label="Occupation"
-            name="occupation"
-            type="text"
-            placeholder="Enter your occupation"
-            value={formData.occupation}
-            onChange={handleInputChange}
-            error={errors.occupation}
-          />
+          {/* Occupation */}
+          <div className="space-y-2">
+            <Label htmlFor="occupation" className="flex items-center gap-2 text-foreground font-medium">
+              <Briefcase className="w-5 h-5 text-primary" />
+              Occupation
+            </Label>
+            <Input
+              id="occupation"
+              name="occupation"
+              type="text"
+              placeholder="Enter your occupation"
+              value={formData.occupation}
+              onChange={handleInputChange}
+              className={errors.occupation ? "border-destructive focus:border-destructive" : ""}
+            />
+            {errors.occupation && (
+              <p className="text-destructive text-sm animate-fade-in">{errors.occupation}</p>
+            )}
+          </div>
 
           <div className="flex flex-col sm:flex-row gap-4 pt-6">
             <Button type="submit" variant="cyber" size="lg" className="flex-1">
@@ -244,55 +337,5 @@ const RegistrationForm = () => {
     </div>
   );
 };
-
-interface FormFieldProps {
-  icon: React.ReactNode;
-  label: string;
-  name: string;
-  type: string;
-  placeholder: string;
-  value: string;
-  onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
-  error?: string;
-}
-
-const FormField = ({ icon, label, name, type, placeholder, value, onChange, error }: FormFieldProps) => (
-  <div className="space-y-2 group">
-    <Label htmlFor={name} className="flex items-center gap-2 text-foreground font-medium">
-      <span className="text-primary transition-colors duration-300 group-focus-within:text-secondary">
-        {icon}
-      </span>
-      {label}
-    </Label>
-    <Input
-      id={name}
-      name={name}
-      type={type}
-      placeholder={placeholder}
-      value={value}
-      onChange={onChange}
-      className={error ? "border-destructive focus:border-destructive" : ""}
-    />
-    {error && (
-      <p className="text-destructive text-sm animate-fade-in">{error}</p>
-    )}
-  </div>
-);
-
-interface DataRowProps {
-  icon: React.ReactNode;
-  label: string;
-  value: string;
-}
-
-const DataRow = ({ icon, label, value }: DataRowProps) => (
-  <div className="flex items-start gap-4 p-4 rounded-lg bg-muted/30 border border-primary/10 hover:border-primary/30 transition-colors duration-300">
-    <span className="text-primary mt-0.5">{icon}</span>
-    <div className="flex-1 min-w-0">
-      <p className="text-xs uppercase tracking-wider text-muted-foreground mb-1">{label}</p>
-      <p className="text-foreground font-medium break-words">{value}</p>
-    </div>
-  </div>
-);
 
 export default RegistrationForm;
