@@ -117,7 +117,7 @@ const RegistrationForm = () => {
   if (submitted) {
     return (
       <div className="w-full max-w-2xl mx-auto animate-fade-in">
-        <div className="glass-card p-8 md:p-12 gradient-border scanline">
+        <div className="bg-card/90 backdrop-blur-xl border border-primary/30 rounded-xl p-8 md:p-12 shadow-[0_0_30px_hsl(var(--primary)/0.15)]">
           <div className="text-center mb-8">
             <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-primary/20 mb-6 animate-glow-pulse">
               <CheckCircle2 className="w-10 h-10 text-primary" />
@@ -196,7 +196,7 @@ const RegistrationForm = () => {
 
   return (
     <div className={`w-full max-w-2xl mx-auto transition-all duration-500 ${isAnimating ? 'opacity-0 scale-95' : 'opacity-100 scale-100'}`}>
-      <div className="glass-card p-8 md:p-12 gradient-border relative z-10">
+      <div className="bg-card/90 backdrop-blur-xl border border-primary/30 rounded-xl p-8 md:p-12 shadow-[0_0_30px_hsl(var(--primary)/0.15)]">
         <div className="text-center mb-10">
           <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground neon-text mb-2">
             Application Form

@@ -137,6 +137,8 @@
     mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     -webkit-mask-composite: xor;
     mask-composite: exclude;
+    pointer-events: none;
+    z-index: -1;
   }
 
   .scanline {
@@ -153,6 +155,8 @@
     height: 2px;
     background: linear-gradient(90deg, transparent, hsl(var(--primary) / 0.5), transparent);
     animation: scan 3s linear infinite;
+    pointer-events: none;
+    z-index: 100;
   }
 
   @keyframes scan {
